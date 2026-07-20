@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ArticleCard } from "@/components/article-card";
-import { getAuthorById, getArticlesByAuthor } from "@/lib/content";
+import { getAuthorById, getArticlesByAuthor, type Article } from "@/lib/content";
 
 export const Route = createFileRoute("/author/$id")({
   loader: ({ params }) => {
@@ -68,7 +68,7 @@ function AuthorPage() {
           <p className="mt-12 text-center text-muted-foreground">Nothing published yet.</p>
         ) : (
           <div className="mt-12 grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-            {works.map((a) => <ArticleCard key={a.slug} article={a} />)}
+            {works.map((a: Article) => <ArticleCard key={a.slug} article={a} />)}
           </div>
         )}
       </section>
