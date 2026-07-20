@@ -1,0 +1,166 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { ArrowLeft, Bookmark, Share2 } from "lucide-react";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { ArticleCard } from "@/components/article-card";
+import { articles, authors, getArticleBySlug } from "@/lib/content";
+
+export const Route = createFileRoute("/article/$slug")({
+  loader: ({ params }) => {
+    const article = getArticleBySlug(params.slug);
+    if (!article) throw notFound();
+    return { article };
+  },
+  head: ({ loaderData }) => {
+    if (!loaderData) return { meta: [{ title: "Not found — The Light" }] };
+    const a = loaderData.article;
+    return {
+      meta: [
+        { title: `${a.title} — The Light` },
+        { name: "description", content: a.excerpt },
+        { property: "og:title", content: a.title },
+        { property: "og:description", content: a.excerpt },
+        { property: "og:type", content: "article" },
+      ],
+    };
+  },
+  component: ArticlePage,
+  notFoundComponent: () => (
+    <div className="min-h-screen bg-background">
+      <SiteHeader />
+      <div className="mx-auto max-w-2xl px-6 py-32 text-center">
+        <h1 className="font-serif text-5xl">Not found</h1>
+        <p className="mt-4 text-muted-foreground">That story doesn't exist.</p>
+        <Link to="/" className="mt-8 inline-block text-sm underline">Return home</Link>
+      </div>
+    </div>
+  ),
+});
+
+function ArticlePage() {
+  const { article } = Route.useLoaderData();
+  const author = authors.find((a) => a.id === article.authorId);
+  const related = articles.filter((a) => a.slug !== article.slug).slice(0, 3);
+  const isRtl = article.language === "ar" || article.language === "ur";
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <SiteHeader />
+
+      <article>
+        {/* Article header */}
+        <header className="mx-auto max-w-3xl px-6 pt-16 pb-10 text-center sm:pt-24">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-muted-foreground hover:text-foreground"
+          >
+            <ArrowLeft className="h-3 w-3" />
+            Back to home
+          </Link>
+
+          <div className="mt-10 flex items-center justify-center gap-3 text-[10px] uppercase tracking-[0.28em] text-gold">
+            <span className="gold-rule" />
+            {article.category}
+            <span className="text-border">·</span>
+            <span className="text-muted-foreground">{article.languageLabel}</span>
+            <span className="gold-rule" />
+          </div>
+
+          <h1
+            className="mt-6 font-serif text-4xl leading-[1.1] tracking-tight sm:text-6xl"
+            lang={article.language}
+            dir={isRtl ? "rtl" : "ltr"}
+          >
+            {article.title}
+          </h1>
+
+          <p className="mx-auto mt-6 max-w-2xl font-serif text-xl italic leading-relaxed text-muted-foreground">
+            {article.excerpt}
+          </p>
+
+          <div className="mt-10 flex items-center justify-center gap-3 text-xs text-muted-foreground">
+            {author && (
+              <img
+                src={author.photo}
+                alt=""
+                width={800}
+                height={800}
+                loading="lazy"
+                className="h-10 w-10 rounded-full object-cover grayscale"
+              />
+            )}
+            <div className="text-left">
+              <p className="text-foreground">By {article.author}</p>
+              <p className="text-[11px]">
+                {article.date} · {article.readingTime} min read
+              </p>
+            </div>
+          </div>
+        </header>
+
+        {/* Cover */}
+        <div className="mx-auto max-w-5xl px-6">
+          <div className="aspect-[16/9] overflow-hidden bg-muted">
+            <img
+              src={article.cover}
+              alt=""
+              width={1600}
+              height={900}
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+
+        {/* Body */}
+        <div className="px-6 py-16 sm:py-24">
+          <div
+            className="prose-editorial"
+            lang={article.language}
+            dir={isRtl ? "rtl" : "ltr"}
+          >
+            {article.content.map((para: string, i: number) => (
+              <p
+                key={i}
+                className={
+                  i === 0
+                    ? "first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-[5.5rem] first-letter:leading-[0.85] first-letter:font-semibold first-letter:text-gold"
+                    : ""
+                }
+              >
+                {para}
+              </p>
+            ))}
+          </div>
+
+          {/* actions */}
+          <div className="mx-auto mt-16 flex max-w-2xl items-center justify-between border-y border-border py-6 text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            <span>Share this story</span>
+            <div className="flex items-center gap-4">
+              <button className="inline-flex items-center gap-2 hover:text-foreground" aria-label="Share">
+                <Share2 className="h-4 w-4" /> Share
+              </button>
+              <button className="inline-flex items-center gap-2 hover:text-foreground" aria-label="Bookmark">
+                <Bookmark className="h-4 w-4" /> Save
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      {/* Related */}
+      <section className="mx-auto max-w-7xl px-6 pb-20">
+        <div className="border-b border-border pb-6">
+          <p className="text-[10px] uppercase tracking-[0.28em] text-gold">Continue reading</p>
+          <h2 className="mt-2 font-serif text-3xl sm:text-4xl">Related stories</h2>
+        </div>
+        <div className="mt-12 grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+          {related.map((a) => (
+            <ArticleCard key={a.slug} article={a} compact />
+          ))}
+        </div>
+      </section>
+
+      <SiteFooter />
+    </div>
+  );
+}
