@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { listArticlesAdmin, deleteArticle } from "@/lib/articles.functions";
 import { Pencil, Plus, Trash2, LogOut } from "lucide-react";
 
-export const Route = createFileRoute("/_authenticated/admin")({
+export const Route = createFileRoute("/_authenticated/admin/")({
   head: () => ({ meta: [{ title: "Admin — The Light" }, { name: "robots", content: "noindex" }] }),
   component: AdminHome,
 });
