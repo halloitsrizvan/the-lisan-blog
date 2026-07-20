@@ -9,10 +9,47 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SubmitRouteImport } from './routes/submit'
+import { Route as StoriesRouteImport } from './routes/stories'
+import { Route as PoemsRouteImport } from './routes/poems'
+import { Route as AuthorsRouteImport } from './routes/authors'
+import { Route as ArticlesRouteImport } from './routes/articles'
+import { Route as ArchiveRouteImport } from './routes/archive'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthorIdRouteImport } from './routes/author.$id'
 import { Route as ArticleSlugRouteImport } from './routes/article.$slug'
 
+const SubmitRoute = SubmitRouteImport.update({
+  id: '/submit',
+  path: '/submit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoriesRoute = StoriesRouteImport.update({
+  id: '/stories',
+  path: '/stories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoemsRoute = PoemsRouteImport.update({
+  id: '/poems',
+  path: '/poems',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthorsRoute = AuthorsRouteImport.update({
+  id: '/authors',
+  path: '/authors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArticlesRoute = ArticlesRouteImport.update({
+  id: '/articles',
+  path: '/articles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArchiveRoute = ArchiveRouteImport.update({
+  id: '/archive',
+  path: '/archive',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -21,6 +58,11 @@ const AboutRoute = AboutRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthorIdRoute = AuthorIdRouteImport.update({
+  id: '/author/$id',
+  path: '/author/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArticleSlugRoute = ArticleSlugRouteImport.update({
@@ -32,35 +74,136 @@ const ArticleSlugRoute = ArticleSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/archive': typeof ArchiveRoute
+  '/articles': typeof ArticlesRoute
+  '/authors': typeof AuthorsRoute
+  '/poems': typeof PoemsRoute
+  '/stories': typeof StoriesRoute
+  '/submit': typeof SubmitRoute
   '/article/$slug': typeof ArticleSlugRoute
+  '/author/$id': typeof AuthorIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/archive': typeof ArchiveRoute
+  '/articles': typeof ArticlesRoute
+  '/authors': typeof AuthorsRoute
+  '/poems': typeof PoemsRoute
+  '/stories': typeof StoriesRoute
+  '/submit': typeof SubmitRoute
   '/article/$slug': typeof ArticleSlugRoute
+  '/author/$id': typeof AuthorIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/archive': typeof ArchiveRoute
+  '/articles': typeof ArticlesRoute
+  '/authors': typeof AuthorsRoute
+  '/poems': typeof PoemsRoute
+  '/stories': typeof StoriesRoute
+  '/submit': typeof SubmitRoute
   '/article/$slug': typeof ArticleSlugRoute
+  '/author/$id': typeof AuthorIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/article/$slug'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/archive'
+    | '/articles'
+    | '/authors'
+    | '/poems'
+    | '/stories'
+    | '/submit'
+    | '/article/$slug'
+    | '/author/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/article/$slug'
-  id: '__root__' | '/' | '/about' | '/article/$slug'
+  to:
+    | '/'
+    | '/about'
+    | '/archive'
+    | '/articles'
+    | '/authors'
+    | '/poems'
+    | '/stories'
+    | '/submit'
+    | '/article/$slug'
+    | '/author/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/archive'
+    | '/articles'
+    | '/authors'
+    | '/poems'
+    | '/stories'
+    | '/submit'
+    | '/article/$slug'
+    | '/author/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  ArchiveRoute: typeof ArchiveRoute
+  ArticlesRoute: typeof ArticlesRoute
+  AuthorsRoute: typeof AuthorsRoute
+  PoemsRoute: typeof PoemsRoute
+  StoriesRoute: typeof StoriesRoute
+  SubmitRoute: typeof SubmitRoute
   ArticleSlugRoute: typeof ArticleSlugRoute
+  AuthorIdRoute: typeof AuthorIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/submit': {
+      id: '/submit'
+      path: '/submit'
+      fullPath: '/submit'
+      preLoaderRoute: typeof SubmitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stories': {
+      id: '/stories'
+      path: '/stories'
+      fullPath: '/stories'
+      preLoaderRoute: typeof StoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/poems': {
+      id: '/poems'
+      path: '/poems'
+      fullPath: '/poems'
+      preLoaderRoute: typeof PoemsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/authors': {
+      id: '/authors'
+      path: '/authors'
+      fullPath: '/authors'
+      preLoaderRoute: typeof AuthorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/articles': {
+      id: '/articles'
+      path: '/articles'
+      fullPath: '/articles'
+      preLoaderRoute: typeof ArticlesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/archive': {
+      id: '/archive'
+      path: '/archive'
+      fullPath: '/archive'
+      preLoaderRoute: typeof ArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -73,6 +216,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/author/$id': {
+      id: '/author/$id'
+      path: '/author/$id'
+      fullPath: '/author/$id'
+      preLoaderRoute: typeof AuthorIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/article/$slug': {
@@ -88,7 +238,14 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  ArchiveRoute: ArchiveRoute,
+  ArticlesRoute: ArticlesRoute,
+  AuthorsRoute: AuthorsRoute,
+  PoemsRoute: PoemsRoute,
+  StoriesRoute: StoriesRoute,
+  SubmitRoute: SubmitRoute,
   ArticleSlugRoute: ArticleSlugRoute,
+  AuthorIdRoute: AuthorIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

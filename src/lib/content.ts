@@ -67,9 +67,9 @@ export const categories = [
   { slug: "articles", name: "Articles", desc: "Considered essays on ideas that matter.", count: 42 },
   { slug: "stories", name: "Stories", desc: "Short fiction from student writers.", count: 28 },
   { slug: "poems", name: "Poems", desc: "Verse in English, Malayalam, Arabic, and Urdu.", count: 61 },
-  { slug: "essays", name: "Essays", desc: "Long-form reflections and inquiry.", count: 19 },
-  { slug: "reflections", name: "Reflections", desc: "Personal, quiet, honest.", count: 24 },
-  { slug: "opinion", name: "Opinion", desc: "Arguments made with care.", count: 15 },
+  { slug: "articles", name: "Essays", desc: "Long-form reflections and inquiry.", count: 19 },
+  { slug: "articles", name: "Reflections", desc: "Personal, quiet, honest.", count: 24 },
+  { slug: "articles", name: "Opinion", desc: "Arguments made with care.", count: 15 },
 ];
 
 export const articles: Article[] = [
@@ -98,7 +98,7 @@ export const articles: Article[] = [
   {
     slug: "letters-to-a-younger-poet",
     title: "Letters to a Younger Poet",
-    excerpt: "What I would tell myself at seventeen, if I could.",
+    excerpt: "What I would tell myself at seventeen, if I could. On patience, imitation, and the slow art of finding a voice.",
     cover: card1,
     category: "Reflection",
     language: "en",
@@ -107,9 +107,11 @@ export const articles: Article[] = [
     authorId: "fathima-noor",
     date: "March 10, 2025",
     readingTime: 6,
+    featured: true,
     content: [
       "You will write badly for a long time. This is not a failure of talent; it is the ordinary weather of learning.",
       "Read more than you write. Read things you do not immediately understand. The books will wait for you.",
+      "Do not be embarrassed by imitation. Every voice begins as an echo of the voices that first taught it to sing.",
     ],
   },
   {
@@ -124,8 +126,10 @@ export const articles: Article[] = [
     authorId: "hamza-idris",
     date: "March 6, 2025",
     readingTime: 7,
+    featured: true,
     content: [
       "The old teacher would not let us write for the first week. We only watched him hold the pen.",
+      "A letter, he told us, is a small house. The reader must be able to walk inside without stumbling.",
     ],
   },
   {
@@ -188,9 +192,29 @@ export const articles: Article[] = [
   },
 ];
 
-export const featuredArticle = articles.find((a) => a.featured)!;
+export const featuredArticles = articles.filter((a) => a.featured);
+export const featuredArticle = featuredArticles[0];
 export const latestArticles = articles.filter((a) => !a.featured);
 
 export function getArticleBySlug(slug: string) {
   return articles.find((a) => a.slug === slug);
+}
+
+export function getArticlesByCategory(category: string) {
+  const c = category.toLowerCase();
+  return articles.filter((a) => {
+    const cat = a.category.toLowerCase();
+    if (c === "articles") return cat === "essay" || cat === "reflection" || cat === "opinion";
+    if (c === "poems") return cat === "poem";
+    if (c === "stories") return cat === "story";
+    return true;
+  });
+}
+
+export function getAuthorById(id: string) {
+  return authors.find((a) => a.id === id);
+}
+
+export function getArticlesByAuthor(authorId: string) {
+  return articles.filter((a) => a.authorId === authorId);
 }
