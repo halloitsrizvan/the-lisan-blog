@@ -118,7 +118,7 @@ function ArticlePage() {
             lang={article.language}
             dir={isRtl ? "rtl" : "ltr"}
           >
-            {article.content.map((para, i) => (
+            {article.content.map((para: string, i: number) => (
               <p
                 key={i}
                 className={
