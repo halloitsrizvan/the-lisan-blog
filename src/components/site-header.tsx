@@ -62,8 +62,8 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div className="fixed inset-0 z-50 bg-background lg:hidden">
-          <div className="flex h-16 items-center justify-between border-b border-border px-6">
+        <div className="fixed inset-0 z-50 bg-background/95 backdrop-blur-md lg:hidden">
+          <div className="flex h-16 items-center justify-between border-b border-border/70 px-6">
             <span className="font-serif text-2xl">The Light</span>
             <button
               aria-label="Close menu"
@@ -73,9 +73,9 @@ export function SiteHeader() {
               <X className="h-5 w-5" />
             </button>
           </div>
-          <nav className="flex flex-col px-6 py-8">
+          <nav className="flex flex-col px-6 py-8 bg-background/95 backdrop-blur-md">
             {NAV.map((item) => (
-              <Link
+              <Link 
                 key={item.to}
                 to={item.to}
                 onClick={() => setOpen(false)}
