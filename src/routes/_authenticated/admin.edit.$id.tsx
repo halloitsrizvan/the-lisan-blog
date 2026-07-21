@@ -1,5 +1,4 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getArticleAdmin, updateArticle } from "@/lib/articles.functions";
 import { ArticleForm } from "@/components/article-form";
@@ -12,14 +11,12 @@ export const Route = createFileRoute("/_authenticated/admin/edit/$id")({
 
 function EditPage() {
   const { id } = Route.useParams();
-  const fetchOne = useServerFn(getArticleAdmin);
-  const update = useServerFn(updateArticle);
   const navigate = useNavigate();
   const qc = useQueryClient();
 
   const { data, isLoading, error } = useQuery({
     queryKey: ["admin", "article", id],
-    queryFn: () => fetchOne({ data: { id } }),
+    queryFn: () => getArticleAdmin({ id }),
   });
 
   return (
@@ -55,7 +52,7 @@ function EditPage() {
             onCancel={() => navigate({ to: "/admin" })}
             onSubmit={async (v) => {
               const patch = { ...v, cover_url: v.cover_url || null };
-              await update({ data: { id, patch } });
+              await updateArticle({ id, patch });
               await qc.invalidateQueries({ queryKey: ["admin", "articles"] });
               await qc.invalidateQueries({ queryKey: ["admin", "article", id] });
               navigate({ to: "/admin" });

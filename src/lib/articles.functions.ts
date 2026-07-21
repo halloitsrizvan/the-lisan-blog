@@ -1,6 +1,6 @@
-import { createServerFn } from "@tanstack/react-start";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
+import { db, auth } from "@/integrations/firebase/client";
+import { collection, doc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, query, orderBy } from "firebase/firestore";
 
 const articleSchema = z.object({
   slug: z.string().min(1).max(200),
@@ -17,79 +17,50 @@ const articleSchema = z.object({
   published: z.boolean().default(true),
 });
 
-async function assertAdmin(supabase: any, userId: string) {
-  const { data, error } = await supabase.rpc("has_role", {
-    _user_id: userId,
-    _role: "admin",
-  });
-  if (error) throw new Error(error.message);
-  if (!data) throw new Error("Forbidden: admin access required");
+function requireAuth() {
+  if (!auth.currentUser) throw new Error("Unauthorized");
+  return auth.currentUser.uid;
 }
 
-export const listArticlesAdmin = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
-    await assertAdmin(context.supabase, context.userId);
-    const { data, error } = await context.supabase
-      .from("articles")
-      .select("*")
-      .order("created_at", { ascending: false });
-    if (error) throw new Error(error.message);
-    return data ?? [];
-  });
+export const listArticlesAdmin = async () => {
+  requireAuth();
+  const q = query(collection(db, "articles"), orderBy("created_at", "desc"));
+  const snapshot = await getDocs(q);
+  return snapshot.docs.map((doc: any) => ({ id: doc.id, ...(doc.data() as any) }));
+};
 
-export const getArticleAdmin = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((data: { id: string }) => data)
-  .handler(async ({ data, context }) => {
-    await assertAdmin(context.supabase, context.userId);
-    const { data: row, error } = await context.supabase
-      .from("articles")
-      .select("*")
-      .eq("id", data.id)
-      .maybeSingle();
-    if (error) throw new Error(error.message);
-    if (!row) throw new Error("Article not found");
-    return row;
-  });
+export const getArticleAdmin = async (data: { id: string }) => {
+  requireAuth();
+  const d = await getDoc(doc(db, "articles", data.id));
+  if (!d.exists()) throw new Error("Article not found");
+  return { id: d.id, ...(d.data() as any) };
+};
 
-export const createArticle = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((data: unknown) => articleSchema.parse(data))
-  .handler(async ({ data, context }) => {
-    await assertAdmin(context.supabase, context.userId);
-    const { data: row, error } = await context.supabase
-      .from("articles")
-      .insert({ ...data, created_by: context.userId })
-      .select()
-      .single();
-    if (error) throw new Error(error.message);
-    return row;
+export const createArticle = async (data: unknown) => {
+  const userId = requireAuth();
+  const validData = articleSchema.parse(data);
+  const docRef = await addDoc(collection(db, "articles"), {
+    ...validData,
+    created_by: userId,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString()
   });
+  return { id: docRef.id, ...validData };
+};
 
-export const updateArticle = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((data: unknown) =>
-    z.object({ id: z.string().uuid(), patch: articleSchema.partial() }).parse(data),
-  )
-  .handler(async ({ data, context }) => {
-    await assertAdmin(context.supabase, context.userId);
-    const { data: row, error } = await context.supabase
-      .from("articles")
-      .update(data.patch)
-      .eq("id", data.id)
-      .select()
-      .single();
-    if (error) throw new Error(error.message);
-    return row;
+export const updateArticle = async ({ id, patch }: { id: string, patch: unknown }) => {
+  requireAuth();
+  const validPatch = articleSchema.partial().parse(patch);
+  const ref = doc(db, "articles", id);
+  await updateDoc(ref, {
+    ...validPatch,
+    updated_at: new Date().toISOString()
   });
+  return { id, ...validPatch };
+};
 
-export const deleteArticle = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((data: unknown) => z.object({ id: z.string().uuid() }).parse(data))
-  .handler(async ({ data, context }) => {
-    await assertAdmin(context.supabase, context.userId);
-    const { error } = await context.supabase.from("articles").delete().eq("id", data.id);
-    if (error) throw new Error(error.message);
-    return { ok: true };
-  });
+export const deleteArticle = async ({ id }: { id: string }) => {
+  requireAuth();
+  await deleteDoc(doc(db, "articles", id));
+  return { ok: true };
+};

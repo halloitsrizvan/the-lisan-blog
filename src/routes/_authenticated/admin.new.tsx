@@ -1,5 +1,4 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { useQueryClient } from "@tanstack/react-query";
 import { createArticle } from "@/lib/articles.functions";
 import { ArticleForm, emptyArticle } from "@/components/article-form";
@@ -11,7 +10,6 @@ export const Route = createFileRoute("/_authenticated/admin/new")({
 });
 
 function NewPage() {
-  const create = useServerFn(createArticle);
   const navigate = useNavigate();
   const qc = useQueryClient();
 
@@ -32,7 +30,7 @@ function NewPage() {
           onCancel={() => navigate({ to: "/admin" })}
           onSubmit={async (v) => {
             const payload = { ...v, cover_url: v.cover_url || null };
-            await create({ data: payload });
+            await createArticle(payload);
             await qc.invalidateQueries({ queryKey: ["admin", "articles"] });
             navigate({ to: "/admin" });
           }}

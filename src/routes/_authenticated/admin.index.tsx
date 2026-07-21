@@ -1,7 +1,6 @@
 import { createFileRoute, Link, useNavigate, useRouter } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
+import { auth } from "@/integrations/firebase/client";
 import { listArticlesAdmin, deleteArticle } from "@/lib/articles.functions";
 import { Pencil, Plus, Trash2, LogOut } from "lucide-react";
 
@@ -11,26 +10,24 @@ export const Route = createFileRoute("/_authenticated/admin/")({
 });
 
 function AdminHome() {
-  const fetchList = useServerFn(listArticlesAdmin);
-  const delFn = useServerFn(deleteArticle);
   const qc = useQueryClient();
   const navigate = useNavigate();
   const router = useRouter();
 
   const { data, isLoading, error } = useQuery({
     queryKey: ["admin", "articles"],
-    queryFn: () => fetchList(),
+    queryFn: () => listArticlesAdmin(),
   });
 
   const del = useMutation({
-    mutationFn: (id: string) => delFn({ data: { id } }),
+    mutationFn: (id: string) => deleteArticle({ id }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "articles"] }),
   });
 
   async function signOut() {
     await qc.cancelQueries();
     qc.clear();
-    await supabase.auth.signOut();
+    await auth.signOut();
     router.invalidate();
     navigate({ to: "/auth", replace: true });
   }

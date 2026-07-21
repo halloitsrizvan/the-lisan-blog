@@ -210,7 +210,7 @@ export function ArticleForm({
       <style>{`
         .input {
           width: 100%;
-          border: 1px solid hsl(var(--border));
+          border: 1px solid #a1a1aa;
           background: hsl(var(--background));
           border-radius: 6px;
           padding: 0.5rem 0.75rem;
