@@ -44,6 +44,7 @@ function EditPage() {
               language: data.language as any,
               language_label: data.language_label,
               author_name: data.author_name ?? "",
+              author_image_url: data.author_image_url ?? "",
               reading_time: data.reading_time,
               featured: data.featured,
               published: data.published,
@@ -51,7 +52,7 @@ function EditPage() {
             submitLabel="Save changes"
             onCancel={() => navigate({ to: "/admin" })}
             onSubmit={async (v) => {
-              const patch = { ...v, cover_url: v.cover_url || null };
+              const patch = { ...v, cover_url: v.cover_url || null, author_image_url: v.author_image_url || null };
               await updateArticle({ id, patch });
               await qc.invalidateQueries({ queryKey: ["admin", "articles"] });
               await qc.invalidateQueries({ queryKey: ["admin", "article", id] });

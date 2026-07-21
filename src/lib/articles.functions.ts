@@ -12,6 +12,7 @@ const articleSchema = z.object({
   language: z.enum(["en", "ml", "ar", "ur"]).default("en"),
   language_label: z.string().min(1).max(60).default("English"),
   author_name: z.string().max(200).default(""),
+  author_image_url: z.string().url().nullable().optional(),
   reading_time: z.number().int().min(1).max(240).default(5),
   featured: z.boolean().default(false),
   published: z.boolean().default(true),

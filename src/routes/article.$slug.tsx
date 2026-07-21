@@ -3,7 +3,7 @@ import { ArrowLeft, Bookmark, Share2 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ArticleCard } from "@/components/article-card";
-import { authors, Article } from "@/lib/content";
+import { Article } from "@/lib/content";
 import { collection, getDocs, query, where, orderBy } from "firebase/firestore";
 import { db } from "@/integrations/firebase/client";
 import { format } from "date-fns";
@@ -28,6 +28,7 @@ export const Route = createFileRoute("/article/$slug")({
       languageLabel: data.language_label || "English",
       author: data.author_name || "Unknown",
       authorId: data.created_by || "",
+      authorImage: data.author_image_url || undefined,
       date: data.created_at ? format(new Date(data.created_at), "MMM d, yyyy") : "Unknown Date",
       readingTime: data.reading_time || 5,
       featured: data.featured || false,
@@ -52,6 +53,7 @@ export const Route = createFileRoute("/article/$slug")({
           languageLabel: dData.language_label || "English",
           author: dData.author_name || "Unknown",
           authorId: dData.created_by || "",
+          authorImage: dData.author_image_url || undefined,
           date: dData.created_at ? format(new Date(dData.created_at), "MMM d, yyyy") : "Unknown Date",
           readingTime: dData.reading_time || 5,
           featured: dData.featured || false,
@@ -89,7 +91,6 @@ export const Route = createFileRoute("/article/$slug")({
 
 function ArticlePage() {
   const { article, related } = Route.useLoaderData();
-  const author = authors.find((a) => a.id === article.authorId);
   const isRtl = article.language === "ar" || article.language === "ur";
 
   return (
@@ -128,9 +129,9 @@ function ArticlePage() {
           </p>
 
           <div className="mt-10 flex items-center justify-center gap-3 text-xs text-muted-foreground">
-            {author && (
+            {article.authorImage && (
               <img
-                src={author.photo}
+                src={article.authorImage}
                 alt=""
                 width={800}
                 height={800}

@@ -30,6 +30,7 @@ export interface Article {
   languageLabel: string;
   author: string;
   authorId: string;
+  authorImage?: string;
   date: string;
   readingTime: number;
   featured?: boolean;

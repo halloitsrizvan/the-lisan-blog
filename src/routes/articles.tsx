@@ -42,6 +42,7 @@ export const Route = createFileRoute("/articles")({
           languageLabel: data.language_label || "English",
           author: data.author_name || "Unknown",
           authorId: data.created_by || "",
+          authorImage: data.author_image_url || undefined,
           date: data.created_at ? format(new Date(data.created_at), "MMM d, yyyy") : "Unknown Date",
           readingTime: data.reading_time || 5,
           featured: data.featured || false,

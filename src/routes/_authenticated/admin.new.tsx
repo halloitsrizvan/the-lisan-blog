@@ -29,7 +29,7 @@ function NewPage() {
           submitLabel="Create"
           onCancel={() => navigate({ to: "/admin" })}
           onSubmit={async (v) => {
-            const payload = { ...v, cover_url: v.cover_url || null };
+            const payload = { ...v, cover_url: v.cover_url || null, author_image_url: v.author_image_url || null };
             await createArticle(payload);
             await qc.invalidateQueries({ queryKey: ["admin", "articles"] });
             navigate({ to: "/admin" });

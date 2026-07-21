@@ -74,7 +74,14 @@ export function ArticleCard({ article, compact, featured, showExcerpt, gridVaria
             {article.excerpt}
           </p>
           <div className="mt-4 flex items-center gap-3 text-xs font-medium text-muted-foreground">
-            <span className="text-foreground">{article.author}</span>
+            {article.authorImage ? (
+              <div className="flex items-center gap-2">
+                <img src={article.authorImage} alt="" className="h-5 w-5 rounded-full object-cover grayscale" />
+                <span className="text-foreground">{article.author}</span>
+              </div>
+            ) : (
+              <span className="text-foreground">{article.author}</span>
+            )}
             <span className="h-1 w-1 rounded-full bg-border" />
             <span>{article.date}</span>
           </div>
@@ -123,9 +130,14 @@ export function ArticleCard({ article, compact, featured, showExcerpt, gridVaria
           </p>
         )}
         <div className="mt-4 flex items-center gap-3 text-xs font-medium text-muted-foreground">
-          <span className="text-foreground">{article.author}</span>
-          {/* <span className="h-1 w-1 rounded-full bg-border" />
-          <span>{article.date}</span> */}
+          {article.authorImage ? (
+            <div className="flex items-center gap-2">
+              <img src={article.authorImage} alt="" className="h-5 w-5 rounded-full object-cover grayscale" />
+              <span className="text-foreground">{article.author}</span>
+            </div>
+          ) : (
+            <span className="text-foreground">{article.author}</span>
+          )}
         </div>
       </div>
     </Link>
