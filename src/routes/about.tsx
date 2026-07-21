@@ -45,7 +45,7 @@ function AboutPage() {
           <p>
             The Light exists to celebrate student writing — not to compete with it, not to
             hurry it, but to hold it well. We publish essays, poems, stories, reflections,
-            and opinion pieces in four languages, and we treat every submission as if it
+            and opinion works in four languages, and we treat every submission as if it
             mattered, because it does.
           </p>
           <blockquote>
@@ -54,7 +54,7 @@ function AboutPage() {
           <h2>Editorial team</h2>
           <p>
             Our editors are students, alumni, and faculty who read on their own time. Every
-            piece is read by at least two editors before it is accepted, and once accepted,
+            work is read by at least two editors before it is accepted, and once accepted,
             it is edited slowly.
           </p>
           <h2>LISAN Union</h2>

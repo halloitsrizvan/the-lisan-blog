@@ -49,7 +49,7 @@ function AdminHome() {
               to="/admin/new"
               className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-xs uppercase tracking-[0.15em] text-primary-foreground"
             >
-              <Plus className="h-3.5 w-3.5" /> New piece
+              <Plus className="h-3.5 w-3.5" /> New work
             </Link>
             <button
               onClick={signOut}
@@ -62,7 +62,7 @@ function AdminHome() {
       </header>
 
       <main className="mx-auto max-w-6xl px-6 py-10">
-        <h1 className="font-serif text-3xl">All pieces</h1>
+        <h1 className="font-serif text-3xl">All works</h1>
         <p className="mt-1 text-sm text-muted-foreground">Articles, poems, and stories.</p>
 
         {isLoading && <p className="mt-8 text-sm text-muted-foreground">Loading…</p>}
@@ -74,7 +74,7 @@ function AdminHome() {
 
         {data && data.length === 0 && (
           <div className="mt-10 rounded-xl border border-dashed border-border p-10 text-center">
-            <p className="text-muted-foreground">No pieces yet.</p>
+            <p className="text-muted-foreground">No works yet.</p>
             <Link
               to="/admin/new"
               className="mt-4 inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-xs uppercase tracking-[0.15em] text-primary-foreground"

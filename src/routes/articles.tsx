@@ -9,9 +9,9 @@ export const Route = createFileRoute("/articles")({
   head: () => ({
     meta: [
       { title: "Articles — The Light" },
-      { name: "description", content: "Essays, reflections, and opinion pieces from student writers at LISAN Union." },
+      { name: "description", content: "Essays, reflections, and opinion works from student writers at LISAN Union." },
       { property: "og:title", content: "Articles — The Light" },
-      { property: "og:description", content: "Essays, reflections, and opinion pieces." },
+      { property: "og:description", content: "Essays, reflections, and opinion works." },
     ],
   }),
   component: ArticlesPage,

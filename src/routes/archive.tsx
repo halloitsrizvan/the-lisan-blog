@@ -9,9 +9,9 @@ export const Route = createFileRoute("/archive")({
   head: () => ({
     meta: [
       { title: "Archive — The Light" },
-      { name: "description", content: "Every piece ever published in The Light." },
+      { name: "description", content: "Every work ever published in The Light." },
       { property: "og:title", content: "Archive — The Light" },
-      { property: "og:description", content: "Every piece ever published in The Light." },
+      { property: "og:description", content: "Every work ever published in The Light." },
     ],
   }),
   component: ArchivePage,
@@ -39,7 +39,7 @@ function ArchivePage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
-      <PageHeader eyebrow="The Archive" title="Every piece, kept" description="Browse and search everything we've published." />
+      <PageHeader eyebrow="The Archive" title="Every work, kept" description="Browse and search everything we've published." />
 
       <section className="mx-auto max-w-5xl px-6 py-14">
         <div className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-center sm:justify-between">

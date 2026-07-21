@@ -41,7 +41,7 @@ function SubmitPage() {
               onClick={() => setSubmitted(false)}
               className="mt-8 text-xs uppercase tracking-[0.22em] text-muted-foreground underline hover:text-foreground"
             >
-              Submit another piece
+              Submit another work
             </button>
           </div>
         ) : (
@@ -61,7 +61,7 @@ function SubmitPage() {
             <Field label="Department / Year">
               <input type="text" name="department" className="input" placeholder="e.g. English, 3rd year" />
             </Field>
-            <Field label="Title of your piece">
+            <Field label="Title of your work">
               <input required type="text" name="title" className="input" />
             </Field>
             <div className="grid grid-cols-2 gap-4">
@@ -91,7 +91,7 @@ function SubmitPage() {
                 name="body"
                 rows={12}
                 className="input resize-y font-serif leading-relaxed"
-                placeholder="Paste your piece here…"
+                placeholder="Paste your work here…"
               />
             </Field>
             <Field label="A short note to the editors (optional)">

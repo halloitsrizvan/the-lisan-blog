@@ -62,7 +62,7 @@ function AuthorPage() {
       <section className="mx-auto max-w-7xl px-6 py-20">
         <div className="border-b border-border pb-6">
           <p className="text-[10px] uppercase tracking-[0.28em] text-gold">Works</p>
-          <h2 className="mt-2 font-serif text-3xl sm:text-4xl">Published pieces</h2>
+          <h2 className="mt-2 font-serif text-3xl sm:text-4xl">Published works</h2>
         </div>
         {works.length === 0 ? (
           <p className="mt-12 text-center text-muted-foreground">Nothing published yet.</p>
