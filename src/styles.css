@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * The Light — Editorial design system
+ * Ezhuthu — Editorial design system
  * Palette: Deep Charcoal, Accent Gold, Paper background, warm neutrals.
  * Typography: Playfair Display (serif headings) + Inter (body).
  * Multilingual: Noto Sans Malayalam, Amiri (Arabic), Noto Nastaliq Urdu.
@@ -54,7 +54,8 @@
   /* Clean white background */
   --background: oklch(1 0 0);
   --paper: oklch(0.98 0 0);
-  --foreground: oklch(0.2 0.01 200); /* Dark forest charcoal */
+  --foreground: oklch(0.2 0.01 200);
+  /* Dark forest charcoal */
 
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.2 0.01 200);
@@ -62,19 +63,24 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.2 0.01 200);
 
-  --primary: oklch(0.4 0.1 140); /* Deep vibrant green */
+  --primary: oklch(0.4 0.1 140);
+  /* Deep vibrant green */
   --primary-foreground: oklch(1 0 0);
 
-  --secondary: oklch(0.96 0.02 140); /* Light green tint */
+  --secondary: oklch(0.96 0.02 140);
+  /* Light green tint */
   --secondary-foreground: oklch(0.3 0.1 140);
 
   --muted: oklch(0.96 0.01 140);
-  --muted-foreground: oklch(0.5 0.02 140); /* Muted green-gray */
+  --muted-foreground: oklch(0.5 0.02 140);
+  /* Muted green-gray */
 
-  --accent: oklch(0.94 0.04 140); /* Accent green */
+  --accent: oklch(0.94 0.04 140);
+  /* Accent green */
   --accent-foreground: oklch(0.3 0.1 140);
 
-  --brand: oklch(0.7 0.15 140); /* Vivid lime/yellow-green */
+  --brand: oklch(0.7 0.15 140);
+  /* Vivid lime/yellow-green */
   --brand-foreground: oklch(0.2 0.01 200);
 
   --destructive: oklch(0.577 0.245 27.325);
@@ -87,31 +93,32 @@
 }
 
 .dark {
-  --background: oklch(0.15 0.02 150); /* Very dark green */
+  --background: oklch(0.15 0.02 150);
+  /* Very dark green */
   --paper: oklch(0.18 0.02 150);
   --foreground: oklch(0.95 0.01 150);
-  
+
   --card: oklch(0.2 0.02 150);
   --card-foreground: oklch(0.95 0.01 150);
-  
+
   --popover: oklch(0.2 0.02 150);
   --popover-foreground: oklch(0.95 0.01 150);
-  
+
   --primary: oklch(0.7 0.15 140);
   --primary-foreground: oklch(0.15 0.02 150);
-  
+
   --secondary: oklch(0.25 0.03 150);
   --secondary-foreground: oklch(0.95 0.01 150);
-  
+
   --muted: oklch(0.25 0.03 150);
   --muted-foreground: oklch(0.7 0.02 150);
-  
+
   --accent: oklch(0.3 0.04 150);
   --accent-foreground: oklch(0.95 0.01 150);
-  
+
   --brand: oklch(0.6 0.15 140);
   --brand-foreground: oklch(0.15 0.02 150);
-  
+
   --border: oklch(0.3 0.03 150);
   --input: oklch(0.3 0.03 150);
   --ring: oklch(0.7 0.15 140);
@@ -135,7 +142,12 @@
     font-feature-settings: "kern", "liga", "calt";
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-serif);
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -147,15 +159,27 @@
   }
 
   /* Language-scoped typography */
-  [lang="ml"] { font-family: var(--font-malayalam); }
-  [lang="ar"] { font-family: var(--font-arabic); }
-  [lang="ur"] { font-family: var(--font-urdu); }
-  [dir="rtl"] { text-align: right; }
+  [lang="ml"] {
+    font-family: var(--font-malayalam);
+  }
+
+  [lang="ar"] {
+    font-family: var(--font-arabic);
+  }
+
+  [lang="ur"] {
+    font-family: var(--font-urdu);
+  }
+
+  [dir="rtl"] {
+    text-align: right;
+  }
 }
 
 @utility font-serif {
   font-family: var(--font-serif);
 }
+
 @utility font-sans {
   font-family: var(--font-sans);
 }
@@ -172,17 +196,20 @@
   & p {
     margin-block: 1.5em;
   }
+
   & h2 {
     font-size: 1.9rem;
     margin-top: 2.5em;
     margin-bottom: 0.6em;
     letter-spacing: -0.015em;
   }
+
   & h3 {
     font-size: 1.4rem;
     margin-top: 2em;
     margin-bottom: 0.5em;
   }
+
   & blockquote {
     font-size: 1.5rem;
     line-height: 1.55;
@@ -191,14 +218,21 @@
     margin-block: 2em;
     color: var(--foreground);
   }
+
   & a {
     color: var(--color-brand);
     text-decoration: underline;
     text-decoration-color: var(--color-brand);
     text-underline-offset: 4px;
   }
-  & em { font-style: italic; }
-  & strong { font-weight: 600; }
+
+  & em {
+    font-style: italic;
+  }
+
+  & strong {
+    font-weight: 600;
+  }
 }
 
 @utility brand-rule {

@@ -8,10 +8,10 @@ import { PageHeader } from "@/components/page-header";
 export const Route = createFileRoute("/submit")({
   head: () => ({
     meta: [
-      { title: "Submit your work — The Light" },
-      { name: "description", content: "Send your essay, poem, or story to The Light. Our editors read every submission." },
-      { property: "og:title", content: "Submit — The Light" },
-      { property: "og:description", content: "Send your writing to The Light." },
+      { title: "Submit your work — Ezhuthu" },
+      { name: "description", content: "Send your essay, poem, or story to Ezhuthu. Our editors read every submission." },
+      { property: "og:title", content: "Submit — Ezhuthu" },
+      { property: "og:description", content: "Send your writing to Ezhuthu." },
     ],
   }),
   component: SubmitPage,

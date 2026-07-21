@@ -77,15 +77,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "The Light — A Literary Magazine by LISAN Union" },
+      { title: "Ezhuthu — A Literary Magazine by LISAN Union" },
       {
         name: "description",
         content:
-          "The Light is the official digital literary magazine of LISAN Union — student essays, poems, and stories in English, Malayalam, Arabic, and Urdu.",
+          "Ezhuthu is the official digital literary magazine of LISAN Union — student essays, poems, and stories in English, Malayalam, Arabic, and Urdu.",
       },
       { name: "author", content: "LISAN Union" },
-      { property: "og:site_name", content: "The Light" },
-      { property: "og:title", content: "The Light — A Literary Magazine by LISAN Union" },
+      { property: "og:site_name", content: "Ezhuthu" },
+      { property: "og:title", content: "Ezhuthu — A Literary Magazine by LISAN Union" },
       {
         property: "og:description",
         content: "Where every voice finds its light. Student writing from LISAN Union.",

@@ -5,7 +5,7 @@ import { listArticlesAdmin, deleteArticle } from "@/lib/articles.functions";
 import { Pencil, Plus, Trash2, LogOut } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin/")({
-  head: () => ({ meta: [{ title: "Admin — The Light" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Admin — Ezhuthu" }, { name: "robots", content: "noindex" }] }),
   component: AdminHome,
 });
 
@@ -38,7 +38,7 @@ function AdminHome() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
           <div>
             <Link to="/" className="font-serif text-xl font-semibold">
-              The Light
+              Ezhuthu
             </Link>
             <span className="ml-3 text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
               Admin

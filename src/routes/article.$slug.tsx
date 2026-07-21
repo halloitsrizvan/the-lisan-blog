@@ -3,20 +3,70 @@ import { ArrowLeft, Bookmark, Share2 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ArticleCard } from "@/components/article-card";
-import { articles, authors, getArticleBySlug } from "@/lib/content";
+import { authors, Article } from "@/lib/content";
+import { collection, getDocs, query, where, orderBy } from "firebase/firestore";
+import { db } from "@/integrations/firebase/client";
+import { format } from "date-fns";
 
 export const Route = createFileRoute("/article/$slug")({
-  loader: ({ params }) => {
-    const article = getArticleBySlug(params.slug);
-    if (!article) throw notFound();
-    return { article };
+  loader: async ({ params }) => {
+    const q = query(collection(db, "articles"), where("slug", "==", params.slug));
+    const snapshot = await getDocs(q);
+    if (snapshot.empty) throw notFound();
+
+    const doc = snapshot.docs[0];
+    const data = doc.data();
+    if (data.published === false) throw notFound();
+
+    const article = {
+      slug: data.slug,
+      title: data.title,
+      excerpt: data.excerpt || "",
+      cover: data.cover_url || "https://images.unsplash.com/photo-1542273917363-3b1817f69a5d?q=80&w=2074&auto=format&fit=crop",
+      category: data.category || "Article",
+      language: data.language || "en",
+      languageLabel: data.language_label || "English",
+      author: data.author_name || "Unknown",
+      authorId: data.created_by || "",
+      date: data.created_at ? format(new Date(data.created_at), "MMM d, yyyy") : "Unknown Date",
+      readingTime: data.reading_time || 5,
+      featured: data.featured || false,
+      content: data.content ? data.content.split('\n').filter((p: string) => p.trim() !== '') : [],
+    } as Article;
+
+    // Fetch related articles (just latest 3 for now)
+    const relQ = query(collection(db, "articles"), orderBy("created_at", "desc"));
+    const relSnap = await getDocs(relQ);
+    const related = relSnap.docs
+      .filter((d) => d.data().published !== false && d.data().slug !== params.slug)
+      .slice(0, 3)
+      .map((d) => {
+        const dData = d.data();
+        return {
+          slug: dData.slug,
+          title: dData.title,
+          excerpt: dData.excerpt || "",
+          cover: dData.cover_url || "https://images.unsplash.com/photo-1542273917363-3b1817f69a5d?q=80&w=2074&auto=format&fit=crop",
+          category: dData.category || "Article",
+          language: dData.language || "en",
+          languageLabel: dData.language_label || "English",
+          author: dData.author_name || "Unknown",
+          authorId: dData.created_by || "",
+          date: dData.created_at ? format(new Date(dData.created_at), "MMM d, yyyy") : "Unknown Date",
+          readingTime: dData.reading_time || 5,
+          featured: dData.featured || false,
+          content: [],
+        } as Article;
+      });
+
+    return { article, related };
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "Not found — The Light" }] };
+    if (!loaderData) return { meta: [{ title: "Not found — Ezhuthu" }] };
     const a = loaderData.article;
     return {
       meta: [
-        { title: `${a.title} — The Light` },
+        { title: `${a.title} — Ezhuthu` },
         { name: "description", content: a.excerpt },
         { property: "og:title", content: a.title },
         { property: "og:description", content: a.excerpt },
@@ -38,9 +88,8 @@ export const Route = createFileRoute("/article/$slug")({
 });
 
 function ArticlePage() {
-  const { article } = Route.useLoaderData();
+  const { article, related } = Route.useLoaderData();
   const author = authors.find((a) => a.id === article.authorId);
-  const related = articles.filter((a) => a.slug !== article.slug).slice(0, 3);
   const isRtl = article.language === "ar" || article.language === "ur";
 
   return (

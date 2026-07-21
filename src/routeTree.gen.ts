@@ -15,12 +15,10 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as ArchiveRouteImport } from './routes/archive'
 import { Route as ArticlesRouteImport } from './routes/articles'
 import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AuthorsRouteImport } from './routes/authors'
 import { Route as PoemsRouteImport } from './routes/poems'
 import { Route as StoriesRouteImport } from './routes/stories'
 import { Route as SubmitRouteImport } from './routes/submit'
 import { Route as ArticleSlugRouteImport } from './routes/article.$slug'
-import { Route as AuthorIdRouteImport } from './routes/author.$id'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminNewRouteImport } from './routes/_authenticated/admin.new'
 import { Route as AuthenticatedAdminEditIdRouteImport } from './routes/_authenticated/admin.edit.$id'
@@ -54,11 +52,6 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthorsRoute = AuthorsRouteImport.update({
-  id: '/authors',
-  path: '/authors',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PoemsRoute = PoemsRouteImport.update({
   id: '/poems',
   path: '/poems',
@@ -77,11 +70,6 @@ const SubmitRoute = SubmitRouteImport.update({
 const ArticleSlugRoute = ArticleSlugRouteImport.update({
   id: '/article/$slug',
   path: '/article/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthorIdRoute = AuthorIdRouteImport.update({
-  id: '/author/$id',
-  path: '/author/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
@@ -107,12 +95,10 @@ export interface FileRoutesByFullPath {
   '/archive': typeof ArchiveRoute
   '/articles': typeof ArticlesRoute
   '/auth': typeof AuthRoute
-  '/authors': typeof AuthorsRoute
   '/poems': typeof PoemsRoute
   '/stories': typeof StoriesRoute
   '/submit': typeof SubmitRoute
   '/article/$slug': typeof ArticleSlugRoute
-  '/author/$id': typeof AuthorIdRoute
   '/admin/new': typeof AuthenticatedAdminNewRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/edit/$id': typeof AuthenticatedAdminEditIdRoute
@@ -123,12 +109,10 @@ export interface FileRoutesByTo {
   '/archive': typeof ArchiveRoute
   '/articles': typeof ArticlesRoute
   '/auth': typeof AuthRoute
-  '/authors': typeof AuthorsRoute
   '/poems': typeof PoemsRoute
   '/stories': typeof StoriesRoute
   '/submit': typeof SubmitRoute
   '/article/$slug': typeof ArticleSlugRoute
-  '/author/$id': typeof AuthorIdRoute
   '/admin/new': typeof AuthenticatedAdminNewRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/edit/$id': typeof AuthenticatedAdminEditIdRoute
@@ -141,12 +125,10 @@ export interface FileRoutesById {
   '/archive': typeof ArchiveRoute
   '/articles': typeof ArticlesRoute
   '/auth': typeof AuthRoute
-  '/authors': typeof AuthorsRoute
   '/poems': typeof PoemsRoute
   '/stories': typeof StoriesRoute
   '/submit': typeof SubmitRoute
   '/article/$slug': typeof ArticleSlugRoute
-  '/author/$id': typeof AuthorIdRoute
   '/_authenticated/admin/new': typeof AuthenticatedAdminNewRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/edit/$id': typeof AuthenticatedAdminEditIdRoute
@@ -159,12 +141,10 @@ export interface FileRouteTypes {
     | '/archive'
     | '/articles'
     | '/auth'
-    | '/authors'
     | '/poems'
     | '/stories'
     | '/submit'
     | '/article/$slug'
-    | '/author/$id'
     | '/admin/new'
     | '/admin/'
     | '/admin/edit/$id'
@@ -175,12 +155,10 @@ export interface FileRouteTypes {
     | '/archive'
     | '/articles'
     | '/auth'
-    | '/authors'
     | '/poems'
     | '/stories'
     | '/submit'
     | '/article/$slug'
-    | '/author/$id'
     | '/admin/new'
     | '/admin'
     | '/admin/edit/$id'
@@ -192,12 +170,10 @@ export interface FileRouteTypes {
     | '/archive'
     | '/articles'
     | '/auth'
-    | '/authors'
     | '/poems'
     | '/stories'
     | '/submit'
     | '/article/$slug'
-    | '/author/$id'
     | '/_authenticated/admin/new'
     | '/_authenticated/admin/'
     | '/_authenticated/admin/edit/$id'
@@ -210,12 +186,10 @@ export interface RootRouteChildren {
   ArchiveRoute: typeof ArchiveRoute
   ArticlesRoute: typeof ArticlesRoute
   AuthRoute: typeof AuthRoute
-  AuthorsRoute: typeof AuthorsRoute
   PoemsRoute: typeof PoemsRoute
   StoriesRoute: typeof StoriesRoute
   SubmitRoute: typeof SubmitRoute
   ArticleSlugRoute: typeof ArticleSlugRoute
-  AuthorIdRoute: typeof AuthorIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -262,13 +236,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/authors': {
-      id: '/authors'
-      path: '/authors'
-      fullPath: '/authors'
-      preLoaderRoute: typeof AuthorsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/poems': {
       id: '/poems'
       path: '/poems'
@@ -295,13 +262,6 @@ declare module '@tanstack/react-router' {
       path: '/article/$slug'
       fullPath: '/article/$slug'
       preLoaderRoute: typeof ArticleSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/author/$id': {
-      id: '/author/$id'
-      path: '/author/$id'
-      fullPath: '/author/$id'
-      preLoaderRoute: typeof AuthorIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/': {
@@ -350,12 +310,10 @@ const rootRouteChildren: RootRouteChildren = {
   ArchiveRoute: ArchiveRoute,
   ArticlesRoute: ArticlesRoute,
   AuthRoute: AuthRoute,
-  AuthorsRoute: AuthorsRoute,
   PoemsRoute: PoemsRoute,
   StoriesRoute: StoriesRoute,
   SubmitRoute: SubmitRoute,
   ArticleSlugRoute: ArticleSlugRoute,
-  AuthorIdRoute: AuthorIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

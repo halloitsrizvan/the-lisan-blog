@@ -2,30 +2,62 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { PageHeader } from "@/components/page-header";
-import { articles } from "@/lib/content";
+import { Article } from "@/lib/content";
 import { useMemo, useState } from "react";
+import { collection, getDocs, query, orderBy } from "firebase/firestore";
+import { db } from "@/integrations/firebase/client";
+import { format } from "date-fns";
 
 export const Route = createFileRoute("/archive")({
   head: () => ({
     meta: [
-      { title: "Archive — The Light" },
-      { name: "description", content: "Every work ever published in The Light." },
-      { property: "og:title", content: "Archive — The Light" },
-      { property: "og:description", content: "Every work ever published in The Light." },
+      { title: "Archive — Ezhuthu" },
+      { name: "description", content: "Every work ever published in Ezhuthu." },
+      { property: "og:title", content: "Archive — Ezhuthu" },
+      { property: "og:description", content: "Every work ever published in Ezhuthu." },
     ],
   }),
+  loader: async () => {
+    const q = query(
+      collection(db, "articles"),
+      orderBy("created_at", "desc")
+    );
+    const snapshot = await getDocs(q);
+    const dbArticles = snapshot.docs
+      .filter((doc) => doc.data().published !== false)
+      .map((doc) => {
+        const data = doc.data();
+        return {
+          slug: data.slug,
+          title: data.title,
+          excerpt: data.excerpt || "",
+          cover: data.cover_url || "https://images.unsplash.com/photo-1542273917363-3b1817f69a5d?q=80&w=2074&auto=format&fit=crop",
+          category: data.category || "Article",
+          language: data.language || "en",
+          languageLabel: data.language_label || "English",
+          author: data.author_name || "Unknown",
+          authorId: data.created_by || "",
+          date: data.created_at ? format(new Date(data.created_at), "MMM d, yyyy") : "Unknown Date",
+          readingTime: data.reading_time || 5,
+          featured: data.featured || false,
+          content: [],
+        } as Article;
+      });
+    return { articles: dbArticles };
+  },
   component: ArchivePage,
 });
 
 function ArchivePage() {
-  const [query, setQuery] = useState("");
+  const { articles: items } = Route.useLoaderData();
+  const [queryStr, setQueryStr] = useState("");
   const [cat, setCat] = useState<string>("All");
 
-  const cats = useMemo(() => ["All", ...Array.from(new Set(articles.map((a) => a.category)))], []);
+  const cats = useMemo(() => ["All", ...Array.from(new Set(items.map((a) => a.category)))], [items]);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return articles.filter((a) => {
+    const q = queryStr.trim().toLowerCase();
+    return items.filter((a) => {
       const matchesCat = cat === "All" || a.category === cat;
       const matchesQ =
         !q ||
@@ -45,8 +77,8 @@ function ArchivePage() {
         <div className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-center sm:justify-between">
           <input
             type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            value={queryStr}
+            onChange={(e) => setQueryStr(e.target.value)}
             placeholder="Search titles, authors, excerpts…"
             className="w-full rounded-full border border-border bg-background px-5 py-2.5 text-sm outline-none placeholder:text-muted-foreground focus:border-foreground sm:max-w-md"
           />
@@ -55,11 +87,10 @@ function ArchivePage() {
               <button
                 key={c}
                 onClick={() => setCat(c)}
-                className={`rounded-full border px-3 py-1 text-[11px] uppercase tracking-[0.15em] transition ${
-                  cat === c
+                className={`rounded-full border px-3 py-1 text-[11px] uppercase tracking-[0.15em] transition ${cat === c
                     ? "border-foreground bg-foreground text-primary-foreground"
                     : "border-border text-muted-foreground hover:text-foreground"
-                }`}
+                  }`}
               >
                 {c}
               </button>

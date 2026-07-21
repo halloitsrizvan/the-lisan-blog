@@ -6,8 +6,8 @@ import { signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthState
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign in — The Light" },
-      { name: "description", content: "Sign in to manage The Light." },
+      { title: "Sign in — Ezhuthu" },
+      { name: "description", content: "Sign in to manage Ezhuthu." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -69,7 +69,7 @@ function AuthPage() {
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
           <Link to="/" className="font-serif text-3xl font-semibold tracking-tight">
-            The Light
+            Ezhuthu
           </Link>
           <p className="mt-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
             Editorial admin

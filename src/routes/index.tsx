@@ -4,10 +4,41 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ArticleCard } from "@/components/article-card";
 import { HeroSlider } from "@/components/hero-slider";
-import { authors, categories, featuredArticles, latestArticles, articles, getArticlesByCategory, Article } from "@/lib/content";
+import { authors, categories, Article } from "@/lib/content";
+import { collection, getDocs, query, orderBy, where } from "firebase/firestore";
+import { db } from "@/integrations/firebase/client";
+import { format } from "date-fns";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
+  loader: async () => {
+    const q = query(
+      collection(db, "articles"),
+      orderBy("created_at", "desc")
+    );
+    const snapshot = await getDocs(q);
+    const dbArticles = snapshot.docs
+      .filter((doc) => doc.data().published !== false)
+      .map((doc) => {
+      const data = doc.data();
+      return {
+        slug: data.slug,
+        title: data.title,
+        excerpt: data.excerpt || "",
+        cover: data.cover_url || "https://images.unsplash.com/photo-1542273917363-3b1817f69a5d?q=80&w=2074&auto=format&fit=crop",
+        category: data.category || "Article",
+        language: data.language || "en",
+        languageLabel: data.language_label || "English",
+        author: data.author_name || "Unknown",
+        authorId: data.created_by || "",
+        date: data.created_at ? format(new Date(data.created_at), "MMM d, yyyy") : "Unknown Date",
+        readingTime: data.reading_time || 5,
+        featured: data.featured || false,
+        content: [],
+      } as Article;
+    });
+    return { articles: dbArticles };
+  }
 });
 
 const CATEGORY_ROUTES: Record<string, "/articles" | "/poems" | "/stories"> = {
@@ -16,16 +47,16 @@ const CATEGORY_ROUTES: Record<string, "/articles" | "/poems" | "/stories"> = {
   stories: "/stories",
 };
 
-function CategorySection({ 
-  title, 
-  label, 
-  articlesList, 
+function CategorySection({
+  title,
+  label,
+  articlesList,
   archiveLink,
   layout = "split"
-}: { 
-  title: string, 
-  label: string, 
-  articlesList: Article[], 
+}: {
+  title: string,
+  label: string,
+  articlesList: Article[],
   archiveLink: string,
   layout?: "split" | "grid" | "overlay"
 }) {
@@ -40,8 +71,8 @@ function CategorySection({
         <Link
           to={archiveLink}
           className={
-            layout === "overlay" 
-              ? "hidden sm:inline-flex items-center justify-center rounded-full bg-[#dcfce7] px-6 py-2.5 text-sm font-semibold text-green-900 transition-colors hover:bg-[#bbf7d0]" 
+            layout === "overlay"
+              ? "hidden sm:inline-flex items-center justify-center rounded-full bg-[#dcfce7] px-6 py-2.5 text-sm font-semibold text-green-900 transition-colors hover:bg-[#bbf7d0]"
               : "hidden text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground sm:inline"
           }
         >
@@ -96,6 +127,21 @@ function CategorySection({
 }
 
 function HomePage() {
+  const { articles } = Route.useLoaderData();
+  const featuredArticles = articles.filter(a => a.featured);
+  const latestArticles = articles.filter(a => !a.featured);
+
+  const getArticlesByCategory = (category: string) => {
+    const c = category.toLowerCase();
+    return articles.filter((a) => {
+      const cat = a.category.toLowerCase();
+      if (c === "articles") return cat === "essay" || cat === "reflection" || cat === "opinion" || cat === "article";
+      if (c === "poems") return cat === "poem";
+      if (c === "stories") return cat === "story";
+      return true;
+    });
+  };
+
   const slides = featuredArticles.length > 0 ? featuredArticles : articles.slice(0, 3);
 
   return (
@@ -110,7 +156,7 @@ function HomePage() {
         <div className="mx-auto flex max-w-5xl flex-col items-center px-6 py-14 text-center">
           <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.32em] text-muted-foreground">
             <span className="brand-rule" />
-            The Light
+            Ezhuthu
             <span className="brand-rule" />
           </div>
           <p className="mt-6 max-w-2xl font-serif text-2xl italic leading-relaxed text-foreground sm:text-3xl">
@@ -137,7 +183,7 @@ function HomePage() {
         <div className="mt-12 grid gap-x-8 gap-y-16 lg:grid-cols-2">
           {latestArticles[0] && (
             <div className="col-span-1">
-              <ArticleCard article={latestArticles[0]} featured  />
+              <ArticleCard article={latestArticles[0]} featured />
             </div>
           )}
           <div className="flex flex-col gap-8 lg:col-span-1">
@@ -150,11 +196,11 @@ function HomePage() {
 
       {/* CATEGORY SECTIONS */}
       <CategorySection title="Articles" label="Articles" articlesList={getArticlesByCategory('articles')} archiveLink="/articles" layout="grid" />
-      <CategorySection 
-        title="Poems & Stories" 
-        label="Poetry & Fiction" 
-        articlesList={[...getArticlesByCategory('poems'), ...getArticlesByCategory('stories')]} 
-        archiveLink="/archive" 
+      <CategorySection
+        title="Poems & Stories"
+        label="Poetry & Fiction"
+        articlesList={[...getArticlesByCategory('poems'), ...getArticlesByCategory('stories')]}
+        archiveLink="/archive"
         layout="overlay"
       />
 
@@ -166,56 +212,11 @@ function HomePage() {
             Words are the bridge between hearts.
           </blockquote>
           <p className="mt-8 text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
-            — Editorial, The Light
+            — Editorial, Ezhuthu
           </p>
         </div>
       </section> */}
 
-      {/* FEATURED AUTHORS */}
-      <section className="mx-auto max-w-7xl px-6 py-20">
-        <div className="flex items-end justify-between border-b border-border pb-6">
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.28em] text-brand">Voices</p>
-            <h2 className="mt-2 font-serif text-4xl sm:text-5xl">Featured Writers</h2>
-          </div>
-          <Link
-            to="/authors"
-            className="hidden text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground sm:inline"
-          >
-            All authors →
-          </Link>
-        </div>
-
-        <div className="mt-12 grid gap-10 md:grid-cols-3">
-          {authors.map((author) => (
-            <Link
-              key={author.id}
-              to="/author/$id"
-              params={{ id: author.id }}
-              className="group flex gap-5"
-            >
-              <img
-                src={author.photo}
-                alt={author.name}
-                width={800}
-                height={800}
-                loading="lazy"
-                className="h-24 w-24 shrink-0 rounded-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0"
-              />
-              <div>
-                <h3 className="font-serif text-xl group-hover:text-foreground/80">{author.name}</h3>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                  {author.department}
-                </p>
-                <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
-                  {author.bio}
-                </p>
-                <p className="mt-3 text-xs text-brand">{author.posts} published works</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
 
       {/* CATEGORIES */}
       <section className="border-t border-border bg-paper">
@@ -253,7 +254,7 @@ function HomePage() {
           Have something to say? <em className="text-brand">We are listening.</em>
         </h2>
         <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
-          The Light publishes student writing in four languages. Submit an essay, poem, or story
+          Ezhuthu publishes student writing in four languages. Submit an essay, poem, or story
           and our editors will read it with care.
         </p>
         <Link

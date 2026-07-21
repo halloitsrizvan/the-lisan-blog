@@ -7,7 +7,6 @@ const NAV = [
   { to: "/articles", label: "Articles" },
   { to: "/poems", label: "Poems" },
   { to: "/stories", label: "Stories" },
-  { to: "/authors", label: "Authors" },
   { to: "/archive", label: "Archive" },
   { to: "/about", label: "About" },
 ];
@@ -19,7 +18,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6">
         <Link to="/" className="flex items-baseline gap-2 shrink-0">
-          <span className="font-serif text-2xl font-semibold tracking-tight">The Light</span>
+          <span className="font-serif text-2xl font-semibold tracking-tight">Ezhuthu</span>
           <span className="hidden text-[10px] uppercase tracking-[0.25em] text-muted-foreground sm:inline">
             LISAN Union
           </span>
@@ -64,7 +63,7 @@ export function SiteHeader() {
       {open && (
         <div className="fixed inset-0 z-50 bg-background/95 backdrop-blur-md lg:hidden">
           <div className="flex h-16 items-center justify-between border-b border-border/70 px-6">
-            <span className="font-serif text-2xl">The Light</span>
+            <span className="font-serif text-2xl">Ezhuthu</span>
             <button
               aria-label="Close menu"
               onClick={() => setOpen(false)}
@@ -75,7 +74,7 @@ export function SiteHeader() {
           </div>
           <nav className="flex flex-col px-6 py-8 bg-background/95 backdrop-blur-md">
             {NAV.map((item) => (
-              <Link 
+              <Link
                 key={item.to}
                 to={item.to}
                 onClick={() => setOpen(false)}
