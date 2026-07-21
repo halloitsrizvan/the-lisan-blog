@@ -35,7 +35,7 @@ function AdminHome() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="border-b border-border">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+        <div className="mx-auto flex max-w-6xl flex-col sm:flex-row sm:items-center items-start justify-between gap-4 px-6 py-5">
           <div>
             <Link to="/" className="font-serif text-xl font-semibold">
               Ezhuthu
@@ -85,8 +85,8 @@ function AdminHome() {
         )}
 
         {data && data.length > 0 && (
-          <div className="mt-8 overflow-hidden rounded-xl border border-border">
-            <table className="w-full text-sm">
+          <div className="mt-8 overflow-x-auto overflow-y-hidden rounded-xl border border-border w-full">
+            <table className="w-full text-sm min-w-[700px]">
               <thead className="bg-muted/40 text-left text-xs uppercase tracking-[0.15em] text-muted-foreground">
                 <tr>
                   <th className="px-4 py-3">Title</th>
