@@ -126,11 +126,11 @@ function CategorySection({
 function HomePage() {
   const { articles } = Route.useLoaderData();
   const featuredArticles = articles.filter(a => a.featured);
-  let latestArticles = articles.filter(a => !a.featured);
+  let latestArticles = articles.filter(a => !a.featured && a.category.toLowerCase() !== "poem" && a.category.toLowerCase() !== "story");
 
   // If there are too few non-featured articles to fill the layout, fall back to all articles
   if (latestArticles.length < 4) {
-    latestArticles = articles;
+    latestArticles = articles.filter(a => a.category.toLowerCase() !== "poem" && a.category.toLowerCase() !== "story");
   }
 
   const getArticlesByCategory = (category: string) => {
