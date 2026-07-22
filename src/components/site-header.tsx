@@ -18,7 +18,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6">
         <Link to="/" className="flex items-baseline gap-2 shrink-0">
-          <span className="font-serif text-2xl font-bold tracking-tight">ഇടം</span>
+          <span className="font-serif text-2xl font-bold tracking-tight">IDAM</span>
           {/* <span className="hidden text-[10px] uppercase tracking-[0.25em] text-muted-foreground sm:inline">
             LISAN Union
           </span> */}

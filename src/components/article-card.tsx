@@ -24,22 +24,34 @@ export function ArticleCard({ article, compact, featured, showExcerpt, gridVaria
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
         <div className="relative mt-auto flex w-full flex-col justify-end p-6 text-white">
           <h3
-            className={`font-medium leading-tight ${featured ? "text-2xl sm:text-3xl mb-3" : "text-lg sm:text-xl"}`}
+            className={`font-medium leading-tight ${featured ? "text-2xl sm:text-3xl mb-3" : "text-lg sm:text-xl mb-2"}`}
             lang={article.language}
             dir={article.language === "ar" || article.language === "ur" ? "rtl" : "ltr"}
           >
             {article.title}
           </h3>
-          {featured && article.excerpt && (
-            <p className="mb-6 line-clamp-2 text-sm text-white/80 max-w-md">
+          {article.excerpt && (
+            <p className={`line-clamp-2 text-sm text-white/80 max-w-md ${featured ? "mb-6" : "mb-4"}`}>
               {article.excerpt}
             </p>
           )}
+          
+          <div className={`flex items-center gap-3 text-xs font-medium text-white/90 ${featured ? "mb-6" : ""}`}>
+            {article.authorImage ? (
+              <div className="flex items-center gap-2">
+                <img src={article.authorImage} alt="" className="h-6 w-6 rounded-full object-cover grayscale" />
+                <span>{article.author}</span>
+              </div>
+            ) : (
+              <span>{article.author}</span>
+            )}
+          </div>
+
           {featured && (
-            <div className="w-fit rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-black transition-colors hover:bg-white/90">
+            <div className="w-fit rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-black transition-colors hover:bg-white/90 mt-2">
               More Detail →
             </div>
           )}

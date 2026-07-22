@@ -146,6 +146,25 @@ function HomePage() {
 
   const slides = featuredArticles.length > 0 ? featuredArticles : articles.slice(0, 3);
 
+  const displayCategories = categories.map((c) => {
+    let count = 0;
+    const catName = c.name.toLowerCase();
+    if (catName === "articles") {
+      count = articles.filter(a => ["essay", "reflection", "opinion", "article"].includes(a.category.toLowerCase())).length;
+    } else if (catName === "stories") {
+      count = articles.filter(a => a.category.toLowerCase() === "story").length;
+    } else if (catName === "poems") {
+      count = articles.filter(a => a.category.toLowerCase() === "poem").length;
+    } else if (catName === "essays") {
+      count = articles.filter(a => a.category.toLowerCase() === "essay").length;
+    } else if (catName === "reflections") {
+      count = articles.filter(a => a.category.toLowerCase() === "reflection").length;
+    } else {
+      count = articles.filter(a => a.category.toLowerCase() === catName).length;
+    }
+    return { ...c, count };
+  });
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
@@ -229,7 +248,7 @@ function HomePage() {
           </div>
 
           <div className="mt-12 grid gap-px overflow-hidden rounded-sm bg-border sm:grid-cols-2 lg:grid-cols-3">
-            {categories.map((c, i) => {
+            {displayCategories.map((c, i) => {
               const to = CATEGORY_ROUTES[c.slug] ?? "/archive";
               return (
                 <Link
