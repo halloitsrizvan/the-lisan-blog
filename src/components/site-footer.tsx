@@ -7,7 +7,7 @@ export function SiteFooter() {
         <div className="grid gap-12 md:grid-cols-4">
           <div className="md:col-span-2">
             <div className="flex items-baseline gap-3">
-              <span className="font-serif text-3xl font-semibold tracking-tight">Ezhuthu</span>
+              <span className="font-serif text-3xl font-semibold tracking-tight">IDAM</span>
               <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
                 LISAN Union
               </span>
@@ -32,7 +32,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h4 className="text-[11px] uppercase tracking-[0.2em] text-foreground">Ezhuthu</h4>
+            <h4 className="text-[11px] uppercase tracking-[0.2em] text-foreground">IDAM</h4>
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
               <li><Link to="/about" className="hover:text-foreground">About</Link></li>
               <li><Link to="/submit" className="hover:text-foreground">Submit</Link></li>
@@ -43,7 +43,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-border pt-8 text-xs text-muted-foreground sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Ezhuthu — a publication of LISAN Union.</p>
+          <p>© {new Date().getFullYear()} IDAM — a publication of LISAN Union.</p>
           <p className="font-serif italic">Words that inspire. Stories that endure.</p>
         </div>
       </div>

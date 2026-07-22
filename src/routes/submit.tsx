@@ -1,17 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { PageHeader } from "@/components/page-header";
+import { submitPublicArticle } from "@/lib/articles.functions";
 
 export const Route = createFileRoute("/submit")({
   head: () => ({
     meta: [
-      { title: "Submit your work — Ezhuthu" },
-      { name: "description", content: "Send your essay, poem, or story to Ezhuthu. Our editors read every submission." },
-      { property: "og:title", content: "Submit — Ezhuthu" },
-      { property: "og:description", content: "Send your writing to Ezhuthu." },
+      { title: "Submit your work — IDAM" },
+      { name: "description", content: "Send your essay, poem, or story to IDAM. Our editors read every submission." },
+      { property: "og:title", content: "Submit — IDAM" },
+      { property: "og:description", content: "Send your writing to IDAM." },
     ],
   }),
   component: SubmitPage,
@@ -19,6 +20,51 @@ export const Route = createFileRoute("/submit")({
 
 function SubmitPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setError("");
+
+    try {
+      const formData = new FormData(e.currentTarget);
+      const name = formData.get("name") as string;
+      const email = formData.get("email") as string;
+      const department = formData.get("department") as string;
+      const title = formData.get("title") as string;
+      const category = formData.get("category") as string;
+      const languageLabel = formData.get("language") as string;
+      const body = formData.get("body") as string;
+      const note = formData.get("note") as string;
+
+      let languageCode = "en";
+      if (languageLabel === "Malayalam") languageCode = "ml";
+      if (languageLabel === "Arabic") languageCode = "ar";
+      if (languageLabel === "Urdu") languageCode = "ur";
+
+      await submitPublicArticle({
+        title,
+        author_name: name,
+        category,
+        language: languageCode,
+        language_label: languageLabel,
+        content: body,
+        excerpt: body.substring(0, 150) + (body.length > 150 ? "..." : ""),
+        submitter_email: email,
+        submitter_department: department,
+        submitter_note: note,
+      });
+
+      setSubmitted(true);
+    } catch (err: any) {
+      console.error(err);
+      setError("Failed to submit. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -46,12 +92,10 @@ function SubmitPage() {
           </div>
         ) : (
           <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              setSubmitted(true);
-            }}
+            onSubmit={handleSubmit}
             className="space-y-6"
           >
+            {error && <div className="text-sm text-destructive">{error}</div>}
             <Field label="Your name">
               <input required type="text" name="name" className="input" />
             </Field>
@@ -104,9 +148,11 @@ function SubmitPage() {
               </p>
               <button
                 type="submit"
-                className="rounded-full bg-foreground px-7 py-3 text-xs uppercase tracking-[0.22em] text-primary-foreground transition-colors hover:bg-foreground/90"
+                disabled={isSubmitting}
+                className="inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-3 text-xs uppercase tracking-[0.22em] text-primary-foreground transition-colors hover:bg-foreground/90 disabled:opacity-50"
               >
-                Send submission
+                {isSubmitting && <Loader2 className="h-3 w-3 animate-spin" />}
+                {isSubmitting ? "Sending..." : "Send submission"}
               </button>
             </div>
           </form>
@@ -117,9 +163,9 @@ function SubmitPage() {
         .input {
           width: 100%;
           background: transparent;
-          border: 1px solid hsl(var(--border));
+          border: 1px solid #d4d4d8;
           padding: 0.75rem 1rem;
-          border-radius: 2px;
+          border-radius: 4px;
           font-size: 0.9rem;
           outline: none;
           transition: border-color 0.2s;

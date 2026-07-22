@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Bookmark, Share2 } from "lucide-react";
+import { toast } from "sonner";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ArticleCard } from "@/components/article-card";
@@ -64,11 +65,11 @@ export const Route = createFileRoute("/article/$slug")({
     return { article, related };
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "Not found — Ezhuthu" }] };
+    if (!loaderData) return { meta: [{ title: "Not found — IDAM" }] };
     const a = loaderData.article;
     return {
       meta: [
-        { title: `${a.title} — Ezhuthu` },
+        { title: `${a.title} — IDAM` },
         { name: "description", content: a.excerpt },
         { property: "og:title", content: a.title },
         { property: "og:description", content: a.excerpt },
@@ -92,6 +93,24 @@ export const Route = createFileRoute("/article/$slug")({
 function ArticlePage() {
   const { article, related } = Route.useLoaderData();
   const isRtl = article.language === "ar" || article.language === "ur";
+
+  const handleShare = async () => {
+    const shareData = {
+      title: article.title,
+      text: article.excerpt,
+      url: window.location.href,
+    };
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        await navigator.clipboard.writeText(window.location.href);
+        toast.success("Link copied to clipboard");
+      }
+    } catch (err) {
+      console.error('Error sharing:', err);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -186,7 +205,11 @@ function ArticlePage() {
           <div className="mx-auto mt-16 flex max-w-2xl items-center justify-between border-y border-border py-6 text-xs uppercase tracking-[0.2em] text-muted-foreground">
             <span>Share this story</span>
             <div className="flex items-center gap-4">
-              <button className="inline-flex items-center gap-2 hover:text-foreground" aria-label="Share">
+              <button
+                className="inline-flex items-center gap-2 hover:text-foreground transition-colors"
+                aria-label="Share"
+                onClick={handleShare}
+              >
                 <Share2 className="h-4 w-4" /> Share
               </button>
               <button className="inline-flex items-center gap-2 hover:text-foreground" aria-label="Bookmark">

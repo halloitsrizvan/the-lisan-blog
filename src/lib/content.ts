@@ -177,7 +177,7 @@ export const articles: Article[] = [
   },
   {
     slug: "the-light-in-the-arch",
-    title: "Ezhuthu in the Arch",
+    title: "IDAM in the Arch",
     excerpt: "On sacred architecture, quiet spaces, and the pause before prayer.",
     cover: card6,
     category: "Reflection",

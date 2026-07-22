@@ -16,6 +16,9 @@ const articleSchema = z.object({
   reading_time: z.number().int().min(1).max(240).default(5),
   featured: z.boolean().default(false),
   published: z.boolean().default(true),
+  submitter_email: z.string().optional(),
+  submitter_department: z.string().optional(),
+  submitter_note: z.string().optional(),
 });
 
 function requireAuth() {
@@ -64,4 +67,34 @@ export const deleteArticle = async ({ id }: { id: string }) => {
   requireAuth();
   await deleteDoc(doc(db, "articles", id));
   return { ok: true };
+};
+
+function slugify(text: string) {
+  const slug = text.toString().toLowerCase()
+    .replace(/\s+/g, '-')
+    .replace(/[^\w\-]+/g, '')
+    .replace(/\-\-+/g, '-')
+    .replace(/^-+/, '')
+    .replace(/-+$/, '');
+  return slug || 'submission';
+}
+
+export const submitPublicArticle = async (data: any) => {
+  const baseSlug = slugify(data.title || 'submission');
+  const uniqueSlug = `${baseSlug}-${Math.random().toString(36).substring(2, 8)}`;
+  
+  const articleData = {
+    ...data,
+    slug: uniqueSlug,
+    published: false, // explicitly set to draft
+  };
+  
+  const validData = articleSchema.parse(articleData);
+  const docRef = await addDoc(collection(db, "articles"), {
+    ...validData,
+    created_by: "public_submission",
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString()
+  });
+  return { id: docRef.id, ...validData };
 };

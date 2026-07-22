@@ -11,10 +11,10 @@ import { format } from "date-fns";
 export const Route = createFileRoute("/archive")({
   head: () => ({
     meta: [
-      { title: "Archive — Ezhuthu" },
-      { name: "description", content: "Every work ever published in Ezhuthu." },
-      { property: "og:title", content: "Archive — Ezhuthu" },
-      { property: "og:description", content: "Every work ever published in Ezhuthu." },
+      { title: "Archive — IDAM" },
+      { name: "description", content: "Every work ever published in IDAM." },
+      { property: "og:title", content: "Archive — IDAM" },
+      { property: "og:description", content: "Every work ever published in IDAM." },
     ],
   }),
   loader: async () => {
@@ -67,7 +67,7 @@ function ArchivePage() {
         a.excerpt.toLowerCase().includes(q);
       return matchesCat && matchesQ;
     });
-  }, [query, cat]);
+  }, [queryStr, cat, items]);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -89,8 +89,8 @@ function ArchivePage() {
                 key={c}
                 onClick={() => setCat(c)}
                 className={`rounded-full border px-3 py-1 text-[11px] uppercase tracking-[0.15em] transition ${cat === c
-                    ? "border-foreground bg-foreground text-primary-foreground"
-                    : "border-border text-muted-foreground hover:text-foreground"
+                  ? "border-foreground bg-foreground text-primary-foreground"
+                  : "border-border text-muted-foreground hover:text-foreground"
                   }`}
               >
                 {c}

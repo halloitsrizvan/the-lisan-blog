@@ -77,15 +77,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Ezhuthu — A Literary Magazine by LISAN Union" },
+      { title: "IDAM — A Literary Magazine by LISAN Union" },
       {
         name: "description",
         content:
-          "Ezhuthu is the official digital literary magazine of LISAN Union — student essays, poems, and stories in English, Malayalam, Arabic, and Urdu.",
+          "IDAM is the official digital literary magazine of LISAN Union — student essays, poems, and stories in English, Malayalam, Arabic, and Urdu.",
       },
       { name: "author", content: "LISAN Union" },
-      { property: "og:site_name", content: "Ezhuthu" },
-      { property: "og:title", content: "Ezhuthu — A Literary Magazine by LISAN Union" },
+      { property: "og:site_name", content: "IDAM" },
+      { property: "og:title", content: "IDAM — A Literary Magazine by LISAN Union" },
       {
         property: "og:description",
         content: "Where every voice finds its light. Student writing from LISAN Union.",

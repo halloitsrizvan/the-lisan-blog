@@ -1,11 +1,11 @@
 import { createFileRoute, Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { auth } from "@/integrations/firebase/client";
-import { listArticlesAdmin, deleteArticle } from "@/lib/articles.functions";
-import { Pencil, Plus, Trash2, LogOut } from "lucide-react";
+import { listArticlesAdmin, deleteArticle, updateArticle } from "@/lib/articles.functions";
+import { Pencil, Plus, Trash2, LogOut, CheckCircle, XCircle } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin/")({
-  head: () => ({ meta: [{ title: "Admin — Ezhuthu" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Admin — IDAM" }, { name: "robots", content: "noindex" }] }),
   component: AdminHome,
 });
 
@@ -24,6 +24,11 @@ function AdminHome() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "articles"] }),
   });
 
+  const togglePublish = useMutation({
+    mutationFn: ({ id, published }: { id: string, published: boolean }) => updateArticle({ id, patch: { published } }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "articles"] }),
+  });
+
   async function signOut() {
     await qc.cancelQueries();
     qc.clear();
@@ -38,7 +43,7 @@ function AdminHome() {
         <div className="mx-auto flex max-w-6xl flex-col sm:flex-row sm:items-center items-start justify-between gap-4 px-6 py-5">
           <div>
             <Link to="/" className="font-serif text-xl font-semibold">
-              Ezhuthu
+              IDAM
             </Link>
             <span className="ml-3 text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
               Admin
@@ -124,6 +129,12 @@ function AdminHome() {
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex justify-end gap-2">
+                        <button
+                          onClick={() => togglePublish.mutate({ id: a.id, published: !a.published })}
+                          className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1 text-xs hover:bg-hover"
+                        >
+                          {a.published ? <><XCircle className="h-3 w-3" /> Unpublish</> : <><CheckCircle className="h-3 w-3 text-green-600" /> Publish</>}
+                        </button>
                         <Link
                           to="/admin/edit/$id"
                           params={{ id: a.id }}

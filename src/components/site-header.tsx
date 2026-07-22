@@ -18,10 +18,10 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6">
         <Link to="/" className="flex items-baseline gap-2 shrink-0">
-          <span className="font-serif text-2xl font-semibold tracking-tight">Ezhuthu</span>
-          <span className="hidden text-[10px] uppercase tracking-[0.25em] text-muted-foreground sm:inline">
+          <span className="font-serif text-2xl font-bold tracking-tight">ഇടം</span>
+          {/* <span className="hidden text-[10px] uppercase tracking-[0.25em] text-muted-foreground sm:inline">
             LISAN Union
-          </span>
+          </span> */}
         </Link>
 
         <nav className="hidden items-center gap-7 lg:flex">
@@ -38,12 +38,13 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <button
+          <Link
+            to="/archive"
             aria-label="Search"
             className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-hover hover:text-foreground"
           >
             <Search className="h-4 w-4" />
-          </button>
+          </Link>
           <Link
             to="/submit"
             className="hidden rounded-full border border-foreground/80 px-4 py-1.5 text-xs uppercase tracking-[0.15em] text-foreground transition-colors hover:bg-foreground hover:text-primary-foreground sm:inline-flex"
@@ -63,7 +64,7 @@ export function SiteHeader() {
       {open && (
         <div className="fixed inset-0 z-50 bg-background/95 backdrop-blur-md lg:hidden">
           <div className="flex h-16 items-center justify-between border-b border-border/70 px-6">
-            <span className="font-serif text-2xl">Ezhuthu</span>
+            <span className="font-serif text-2xl">IDAM</span>
             <button
               aria-label="Close menu"
               onClick={() => setOpen(false)}

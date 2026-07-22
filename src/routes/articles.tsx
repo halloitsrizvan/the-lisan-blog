@@ -11,9 +11,9 @@ import { format } from "date-fns";
 export const Route = createFileRoute("/articles")({
   head: () => ({
     meta: [
-      { title: "Articles — Ezhuthu" },
+      { title: "Articles — IDAM" },
       { name: "description", content: "Essays, reflections, and opinion works from student writers at LISAN Union." },
-      { property: "og:title", content: "Articles — Ezhuthu" },
+      { property: "og:title", content: "Articles — IDAM" },
       { property: "og:description", content: "Essays, reflections, and opinion works." },
     ],
   }),

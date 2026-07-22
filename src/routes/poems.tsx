@@ -11,9 +11,9 @@ import { format } from "date-fns";
 export const Route = createFileRoute("/poems")({
   head: () => ({
     meta: [
-      { title: "Poems — Ezhuthu" },
+      { title: "Poems — IDAM" },
       { name: "description", content: "Verse in English, Malayalam, Arabic, and Urdu." },
-      { property: "og:title", content: "Poems — Ezhuthu" },
+      { property: "og:title", content: "Poems — IDAM" },
       { property: "og:description", content: "Verse from student poets." },
     ],
   }),

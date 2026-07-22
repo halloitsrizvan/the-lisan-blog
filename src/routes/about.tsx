@@ -5,13 +5,13 @@ import { SiteFooter } from "@/components/site-footer";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Ezhuthu" },
+      { title: "About — IDAM" },
       {
         name: "description",
         content:
-          "Ezhuthu is the official digital literary magazine of LISAN Union, publishing student writing with care.",
+          "IDAM is the official digital literary magazine of LISAN Union, publishing student writing with care.",
       },
-      { property: "og:title", content: "About — Ezhuthu" },
+      { property: "og:title", content: "About — IDAM" },
       { property: "og:description", content: "A literary magazine of LISAN Union." },
     ],
   }),
@@ -33,7 +33,7 @@ function AboutPage() {
           A home for student creativity
         </h1>
         <p className="mt-8 font-serif text-xl italic leading-relaxed text-muted-foreground">
-          Ezhuthu is the official digital literary magazine of LISAN Union — a quiet place
+          IDAM is the official digital literary magazine of LISAN Union — a quiet place
           where student writing in English, Malayalam, Arabic, and Urdu is gathered, read
           with care, and archived for those who come after.
         </p>
@@ -43,7 +43,7 @@ function AboutPage() {
         <div className="prose-editorial">
           <h2>Our mission</h2>
           <p>
-            Ezhuthu exists to celebrate student writing — not to compete with it, not to
+            IDAM exists to celebrate student writing — not to compete with it, not to
             hurry it, but to hold it well. We publish essays, poems, stories, reflections,
             and opinion works in four languages, and we treat every submission as if it
             mattered, because it does.
@@ -59,7 +59,7 @@ function AboutPage() {
           </p>
           <h2>LISAN Union</h2>
           <p>
-            LISAN Union is the literary and cultural collective from which Ezhuthu was
+            LISAN Union is the literary and cultural collective from which IDAM was
             born. We host readings, workshops, and translation circles. This magazine is our
             archive.
           </p>
