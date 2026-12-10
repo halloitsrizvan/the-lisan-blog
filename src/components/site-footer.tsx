@@ -9,9 +9,9 @@ export function SiteFooter() {
             <div className="flex items-center gap-3">
               <Link to="/" aria-label="IDAM home">
                 <img
-                  src="/Minimal Teal Portal Logo.png"
+                  src="/idam-logo.svg"
                   alt="IDAM"
-                  className="h-20 w-20 rounded-xl object-cover"
+                  className="h-20 w-20 object-contain"
                 />
               </Link>
               <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">

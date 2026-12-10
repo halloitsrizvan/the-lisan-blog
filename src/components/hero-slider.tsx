@@ -61,7 +61,7 @@ export function HeroSlider({ slides, intervalMs = 6000 }: Props) {
                     <span className="opacity-80">{slide.category}</span>
                   </div>
                   <h1
-                    className={`mt-6 max-w-3xl font-serif text-5xl leading-[1.05] tracking-tight transition-all duration-700 sm:text-6xl md:text-7xl ${active ? "translate-y-0 opacity-100 delay-300" : "translate-y-6 opacity-0"}`}
+                    className={`mt-6 max-w-3xl font-serif text-3xl leading-[1.12] tracking-tight transition-all duration-700 sm:text-4xl md:text-5xl ${active ? "translate-y-0 opacity-100 delay-300" : "translate-y-6 opacity-0"}`}
                     lang={slide.language}
                     dir={slide.language === "ar" || slide.language === "ur" ? "rtl" : "ltr"}
                   >

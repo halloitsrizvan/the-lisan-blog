@@ -19,9 +19,9 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6">
         <Link to="/" aria-label="IDAM home" className="shrink-0">
           <img
-            src="/Minimal Teal Portal Logo.png"
+            src="/idam-logo.svg"
             alt="IDAM"
-            className="h-14 w-14 rounded-lg object-cover"
+            className="h-11 w-11 object-contain"
           />
         </Link>
 
@@ -67,9 +67,9 @@ export function SiteHeader() {
           <div className="flex h-16 items-center justify-between border-b border-border/70 px-6">
             <Link to="/" aria-label="IDAM home" onClick={() => setOpen(false)}>
               <img
-                src="/Minimal Teal Portal Logo.png"
+                src="/idam-logo.svg"
                 alt="IDAM"
-                className="h-14 w-14 rounded-lg object-cover"
+                className="h-11 w-11 object-contain"
               />
             </Link>
             <button
