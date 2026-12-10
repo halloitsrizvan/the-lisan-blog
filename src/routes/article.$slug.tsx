@@ -160,9 +160,7 @@ function ArticlePage() {
             )}
             <div className="text-left">
               <p className="text-foreground">By {article.author}</p>
-              <p className="text-[11px]">
-                {article.date} · {article.readingTime} min read
-              </p>
+              <p className="text-[11px]">{article.readingTime} min read</p>
             </div>
           </div>
         </header>

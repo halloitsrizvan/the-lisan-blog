@@ -105,7 +105,7 @@ function ArchivePage() {
               <Link
                 to="/article/$slug"
                 params={{ slug: a.slug }}
-                className="group grid grid-cols-[1fr_auto] items-baseline gap-6 py-6 transition-colors hover:bg-hover/40"
+                className="group block py-6 transition-colors hover:bg-hover/40"
               >
                 <div>
                   <p className="text-[10px] uppercase tracking-[0.22em] text-gold">
@@ -122,7 +122,6 @@ function ArchivePage() {
                     By {a.author} · {a.readingTime} min read
                   </p>
                 </div>
-                <span className="text-xs text-muted-foreground">{a.date}</span>
               </Link>
             </li>
           ))}

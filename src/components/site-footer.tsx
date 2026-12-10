@@ -6,8 +6,14 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl px-6 py-16">
         <div className="grid gap-12 md:grid-cols-4">
           <div className="md:col-span-2">
-            <div className="flex items-baseline gap-3">
-              <span className="font-serif text-3xl font-semibold tracking-tight">IDAM</span>
+            <div className="flex items-center gap-3">
+              <Link to="/" aria-label="IDAM home">
+                <img
+                  src="/Minimal Teal Portal Logo.png"
+                  alt="IDAM"
+                  className="h-20 w-20 rounded-xl object-cover"
+                />
+              </Link>
               <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
                 LISAN Union
               </span>

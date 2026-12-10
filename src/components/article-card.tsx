@@ -94,8 +94,6 @@ export function ArticleCard({ article, compact, featured, showExcerpt, gridVaria
             ) : (
               <span className="text-foreground">{article.author}</span>
             )}
-            <span className="h-1 w-1 rounded-full bg-border" />
-            <span>{article.date}</span>
           </div>
         </div>
       </Link>

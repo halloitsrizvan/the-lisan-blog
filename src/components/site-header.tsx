@@ -17,11 +17,12 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6">
-        <Link to="/" className="flex items-baseline gap-2 shrink-0">
-          <span className="font-serif text-2xl font-bold tracking-tight">IDAM</span>
-          {/* <span className="hidden text-[10px] uppercase tracking-[0.25em] text-muted-foreground sm:inline">
-            LISAN Union
-          </span> */}
+        <Link to="/" aria-label="IDAM home" className="shrink-0">
+          <img
+            src="/Minimal Teal Portal Logo.png"
+            alt="IDAM"
+            className="h-14 w-14 rounded-lg object-cover"
+          />
         </Link>
 
         <nav className="hidden items-center gap-7 lg:flex">
@@ -64,7 +65,13 @@ export function SiteHeader() {
       {open && (
         <div className="fixed inset-0 z-50 bg-background/95 backdrop-blur-md lg:hidden">
           <div className="flex h-16 items-center justify-between border-b border-border/70 px-6">
-            <span className="font-serif text-2xl">IDAM</span>
+            <Link to="/" aria-label="IDAM home" onClick={() => setOpen(false)}>
+              <img
+                src="/Minimal Teal Portal Logo.png"
+                alt="IDAM"
+                className="h-14 w-14 rounded-lg object-cover"
+              />
+            </Link>
             <button
               aria-label="Close menu"
               onClick={() => setOpen(false)}
