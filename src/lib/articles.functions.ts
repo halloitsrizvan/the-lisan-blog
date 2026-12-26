@@ -80,7 +80,8 @@ function slugify(text: string) {
 }
 
 export const submitPublicArticle = async (data: any) => {
-  const baseSlug = slugify(data.title || 'submission');
+  // Leave room for the separator and random suffix within the schema's 200-character limit.
+  const baseSlug = slugify(data.title || 'submission').slice(0, 193);
   const uniqueSlug = `${baseSlug}-${Math.random().toString(36).substring(2, 8)}`;
   
   const articleData = {

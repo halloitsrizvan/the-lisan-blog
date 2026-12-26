@@ -5,6 +5,8 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { PageHeader } from "@/components/page-header";
 import { submitPublicArticle } from "@/lib/articles.functions";
+import { FirebaseError } from "firebase/app";
+import { ZodError } from "zod";
 
 export const Route = createFileRoute("/submit")({
   head: () => ({
@@ -58,9 +60,15 @@ function SubmitPage() {
       });
 
       setSubmitted(true);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      setError("Failed to submit. Please try again.");
+      if (err instanceof FirebaseError && err.code === "permission-denied") {
+        setError("Submissions are currently unavailable. Please contact the editors.");
+      } else if (err instanceof ZodError) {
+        setError("Please check your submission and try again.");
+      } else {
+        setError("Failed to submit. Please check your connection and try again.");
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -95,9 +103,9 @@ function SubmitPage() {
             onSubmit={handleSubmit}
             className="space-y-6"
           >
-            {error && <div className="text-sm text-destructive">{error}</div>}
+            {error && <div role="alert" className="text-sm text-destructive">{error}</div>}
             <Field label="Your name">
-              <input required type="text" name="name" className="input" />
+              <input required maxLength={200} type="text" name="name" className="input" />
             </Field>
             <Field label="Email">
               <input required type="email" name="email" className="input" />
@@ -106,7 +114,7 @@ function SubmitPage() {
               <input type="text" name="department" className="input" placeholder="e.g. English, 3rd year" />
             </Field>
             <Field label="Title of your work">
-              <input required type="text" name="title" className="input" />
+              <input required maxLength={300} type="text" name="title" className="input" />
             </Field>
             <div className="grid grid-cols-2 gap-4">
               <Field label="Category">
